@@ -1,0 +1,501 @@
+/* Northwoods Apps — shared stylesheet */
+
+:root {
+  --bg: #f8f7f4;
+  --text: #2c2c2c;
+  --text-muted: #666;
+  --accent: #4a6fa5;
+  --accent-hover: #3a5782;
+  --border: #e0dcd6;
+  --card-bg: #ffffff;
+  --max-width: 720px;
+  --nav-height: 56px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Navigation ─────────────────────────────── */
+
+.nav-bar {
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.nav-bar .home-link {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-bar .home-link:hover {
+  color: var(--accent);
+}
+
+.nav-bar .nav-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.nav-bar .nav-breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.nav-bar .nav-breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.nav-bar .nav-breadcrumb .sep {
+  color: var(--border);
+  font-size: 16px;
+}
+
+.nav-bar .nav-breadcrumb .current {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── App hero (landing pages) ───────────────── */
+
+.app-hero {
+  padding: 56px 24px 40px;
+  text-align: center;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.app-hero .icon-placeholder {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  background: var(--border);
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.3px;
+}
+
+.app-hero h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+
+.app-hero .tagline {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto 32px;
+}
+
+/* ── Buttons / CTAs ─────────────────────────── */
+
+.cta-button {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background 0.15s;
+}
+
+.cta-button:hover {
+  background: var(--accent-hover);
+}
+
+.coming-soon-badge {
+  display: inline-block;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* ── App sub-nav (privacy / terms / support) ── */
+
+.app-subnav {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.app-subnav a {
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+
+.app-subnav a:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* ── Description card ───────────────────────── */
+
+.app-description {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin: 40px 0 32px;
+}
+
+.app-description p {
+  margin-bottom: 12px;
+}
+
+.app-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Pricing note ───────────────────────────── */
+
+.pricing-note {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 40px;
+  line-height: 1.5;
+}
+
+/* ── Section link cards (privacy / terms / support) */
+
+.section-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+@media (max-width: 560px) {
+  .section-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section-link-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s;
+}
+
+.section-link-item:hover {
+  border-color: var(--accent);
+}
+
+.section-link-item .link-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.section-link-item .link-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ── Main content area ──────────────────────── */
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px 72px;
+}
+
+/* ── Page header (inner pages) ──────────────── */
+
+.page-header {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 24px 32px;
+}
+
+.page-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.page-header .meta {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ── Prose (privacy / terms) ────────────────── */
+
+.prose h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 40px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose p {
+  margin-bottom: 16px;
+}
+
+.prose ul,
+.prose ol {
+  margin: 8px 0 16px 24px;
+}
+
+.prose li {
+  margin-bottom: 8px;
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.prose a:hover {
+  text-decoration: underline;
+}
+
+/* ── Support / FAQ ──────────────────────────── */
+
+.support-intro {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 40px;
+}
+
+.support-intro p {
+  margin-bottom: 12px;
+}
+
+.support-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.support-intro a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.support-intro a:hover {
+  text-decoration: underline;
+}
+
+.faq-section h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-item h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.faq-item p a {
+  color: var(--accent);
+}
+
+.known-issues-placeholder {
+  background: var(--card-bg);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-style: italic;
+  margin-top: 16px;
+}
+
+/* ── Root index — app grid ──────────────────── */
+
+.site-hero {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 56px 24px 32px;
+}
+
+.site-hero h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
+}
+
+.site-hero p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.app-grid {
+  display: grid;
+  gap: 20px;
+  padding: 24px 24px 72px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+@media (min-width: 600px) {
+  .app-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.app-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.app-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+}
+
+.app-card .card-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.app-card h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.app-card .card-tagline {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.app-card .card-link {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ── Footer ─────────────────────────────────── */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 24px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.site-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.site-footer p + p {
+  margin-top: 6px;
+}
+
+/* ── Responsive tweaks ──────────────────────── */
+
+@media (max-width: 480px) {
+  .app-hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .app-subnav {
+    gap: 16px;
+  }
+}
